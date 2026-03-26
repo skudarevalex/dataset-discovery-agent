@@ -1,0 +1,38 @@
+{
+  "search_terms": {
+    "her2_ihc": [
+      "HER2 IHC WSI",
+      "HER2 immunohistochemistry whole slide image",
+      "HER2 scoring WSI pathology",
+      "breast cancer HER2 IHC dataset",
+      "HER2 0 1+ 2+ 3+ classification"
+    ],
+    "lymph_node_metastasis": [
+      "lymph node metastasis WSI",
+      "sentinel lymph node whole slide image",
+      "CAMELYON",
+      "lymph node breast cancer metastasis dataset",
+      "lymph node ITC micro macro classification"
+    ]
+  },
+  "domains": ["her2_ihc", "lymph_node_metastasis"],
+  "accepted_formats": ["svs", "ndpi", "tiff", "tif", "mrxs", "scn"],
+  "accepted_access": ["open", "registration"],
+  "her2_ihc": {
+    "required_modality": "IHC",
+    "forbidden_only_modality": "H&E",
+    "min_label_classes": 2,
+    "valid_label_classes": ["0", "1+", "2+", "3+"]
+  },
+  "lymph_node_metastasis": {
+    "required_tissue": "lymph_node",
+    "required_slide_labels": ["positive", "negative"],
+    "bonus_labels": ["micro", "macro", "ITC"]
+  },
+  "reject_if": {
+    "wsi_count_null": true,
+    "access_restricted": true,
+    "her2_he_status_only": true,
+    "domain_other": true
+  }
+}
